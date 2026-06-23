@@ -1,0 +1,161 @@
+/* Main CSS - Imports and custom styles */
+
+/* Page-specific styles */
+
+/* Articles page */
+.articles-grid .card {
+  cursor: pointer;
+  height: 100%;
+}
+
+.articles-grid .card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.articles-grid .card-text {
+  flex: 1;
+}
+
+/* Create page */
+.form .btn {
+  margin-top: var(--space-4);
+}
+
+/* Article detail page */
+.article-detail h1 {
+  color: var(--color-gray-900);
+  margin-bottom: var(--space-4);
+}
+
+.article-meta-item {
+  align-items: center;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.back-link {
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* About page */
+.content h3 {
+  color: var(--color-gray-800);
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.content h3:first-child {
+  margin-top: 0;
+}
+
+.content ul {
+  color: var(--color-gray-600);
+}
+
+.content li {
+  margin-bottom: var(--space-2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .nav-list {
+    gap: var(--space-4);
+  }
+
+  .article-detail {
+    padding: var(--space-6);
+  }
+
+  .page-title {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+/* Print styles */
+@media print {
+  .header,
+  .footer,
+  .filter-section,
+  .back-link {
+    display: none !important;
+  }
+
+  body {
+    background-color: white;
+  }
+
+  .article-detail {
+    box-shadow: none;
+    padding: 0;
+  }
+}
+
+/* Animation classes */
+.fade-in {
+  animation: fadeIn var(--transition-slow);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.slide-up {
+  animation: slideUp var(--transition-slow);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility */
+.sr-only {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Focus visible for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "extends": [
+    "stylelint-config-standard"
+  ],
+  "plugins": [
+    "stylelint-order"
+  ],
+  "rules": {
+    "declaration-colon-space-after": "always",
+    "declaration-colon-space-before": "never",
+    "declaration-block-semicolon-newline-after": "always",
+    "selector-class-pattern": "^[a-z][a-z0-9-_]*$",
+    "selector-id-pattern": "^[a-z][a-z0-9-_]*$",
+    "order/properties-alphabetical-order": true,
+    "color-hex-case": "lower",
+    "color-hex-length": "short",
+    "font-family-name-quotes": "always-where-recommended",
+    "function-url-quotes": "always",
+    "selector-attribute-quotes": "always",
+    "string-quotes": "double",
+    "max-line-length": 100,
+    "indentation": 2,
+    "no-missing-end-of-source-newline": true,
+    "no-empty-first-line": true
+  }
+}
