@@ -1,26 +1,14 @@
 {
-  "extends": [
-    "stylelint-config-standard"
-  ],
-  "plugins": [
-    "stylelint-order"
-  ],
+  "extends": "stylelint-config-standard",
   "rules": {
-    "declaration-colon-space-after": "always",
-    "declaration-colon-space-before": "never",
-    "declaration-block-semicolon-newline-after": "always",
-    "selector-class-pattern": "^[a-z][a-z0-9-_]*$",
-    "selector-id-pattern": "^[a-z][a-z0-9-_]*$",
-    "order/properties-alphabetical-order": true,
-    "color-hex-case": "lower",
-    "color-hex-length": "short",
-    "font-family-name-quotes": "always-where-recommended",
-    "function-url-quotes": "always",
-    "selector-attribute-quotes": "always",
-    "string-quotes": "double",
-    "max-line-length": 100,
-    "indentation": 2,
-    "no-missing-end-of-source-newline": true,
-    "no-empty-first-line": true
+    "declaration-block-no-redundant-longhand-properties": null,
+    "selector-class-pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+    "selector-id-pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+    "custom-property-pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+    "property-no-vendor-prefix": true,
+    "value-no-vendor-prefix": true,
+    "selector-no-vendor-prefix": true,
+    "media-feature-name-no-vendor-prefix": true,
+    "at-rule-no-vendor-prefix": true
   }
 }

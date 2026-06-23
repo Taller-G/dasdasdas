@@ -4,123 +4,105 @@ A production-ready HTML/CSS project built with Clean Architecture principles.
 
 ## Description
 
-This project demonstrates a clean architecture implementation for a modern HTML/CSS application. It separates business logic, application orchestration, infrastructure concerns, and presentation layers to create a maintainable and scalable codebase.
+This project demonstrates a clean, maintainable HTML/CSS application structure that separates business logic from presentation concerns. It follows Clean Architecture principles to ensure testability, maintainability, and scalability.
 
-## Architecture
+## Clean Architecture Layers
 
-This project follows Clean Architecture principles with four distinct layers:
+This project follows Clean Architecture with four distinct layers:
 
 ### Domain Layer (`src/domain/`)
-- **Purpose**: Core business entities and rules
-- **Contains**: Entities, Value Objects, Domain Services, Repository Interfaces
-- **Dependencies**: None (pure business logic)
+- Contains business entities, value objects, and domain services
+- Defines repository interfaces (contracts) that other layers implement
+- Has zero dependencies on external frameworks or libraries
+- Example: `Page` entity, `PageRepository` interface
 
 ### Application Layer (`src/application/`)
-- **Purpose**: Use cases and application orchestration
-- **Contains**: Use Cases, DTOs, Application Services
-- **Dependencies**: Domain layer only
+- Contains use cases that orchestrate business operations
+- Defines DTOs (Data Transfer Objects) for input/output
+- Depends only on the domain layer
+- Example: `GetPageUseCase`, `CreatePageUseCase`
 
 ### Infrastructure Layer (`src/infrastructure/`)
-- **Purpose**: External service implementations
-- **Contains**: Repository implementations, Storage adapters, External API clients
-- **Dependencies**: Domain and Application layers
+- Implements the interfaces defined in domain/application layers
+- Handles all external I/O (file system, APIs, databases)
+- Contains concrete implementations of repositories
+- Example: `FilePageRepository` implementation
 
 ### Interfaces Layer (`src/interfaces/`)
-- **Purpose**: User interaction points
-- **Contains**: Web pages, Controllers, Static assets
-- **Dependencies**: Application layer only
+- Contains all entry points to the application
+- Handles HTTP requests, CLI commands, or browser events
+- Thin controllers that delegate to use cases
+- Example: `PageController`, browser entry point
 
 ## Project Structure
 
 ```
 dddddd/
 ├── src/
-│   ├── domain/           # Business entities and rules
-│   ├── application/      # Use cases and DTOs
-│   ├── infrastructure/   # External service implementations
-│   └── interfaces/       # Web interface and assets
-├── dist/                 # Production build output
-├── .gitignore
-├── package.json
-└── README.md
+│   ├── domain/          # Business entities and rules
+│   ├── application/     # Use cases and application logic
+│   ├── infrastructure/  # External dependencies and implementations
+│   └── interfaces/      # Controllers and entry points
+├── public/              # Static assets (CSS, images, fonts)
+├── dist/                # Build output
+└── config/              # Configuration files
 ```
 
-## Getting Started
+## Setup Instructions
 
-### Prerequisites
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd dddddd
+   ```
 
-- Node.js (v14 or higher)
-- npm or yarn
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-### Installation
+3. **Development server**
+   ```bash
+   npm run dev
+   ```
 
-1. Clone the repository:
-```bash
-git clone <repository-url>
-cd dddddd
-```
+4. **Build for production**
+   ```bash
+   npm run build
+   ```
 
-2. Install dependencies:
-```bash
-npm install
-```
+5. **Run tests**
+   ```bash
+   npm test
+   ```
 
-### Development
+## Available Scripts
 
-Start the development server:
-```bash
-npm run dev
-```
+- `npm run dev` - Start development server with hot reload
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm test` - Run tests
+- `npm run lint` - Lint HTML and CSS files
+- `npm run format` - Format code with Prettier
 
-The application will be available at `http://localhost:3000`
+## Technology Stack
 
-### Building for Production
-
-Create an optimized production build:
-```bash
-npm run build
-```
-
-The production files will be generated in the `dist/` directory.
-
-### Running Tests
-
-```bash
-npm test
-```
-
-### Linting
-
-```bash
-npm run lint
-```
-
-## Features
-
-- Clean Architecture implementation
-- Modern CSS with CSS Grid and Flexbox
-- Mobile-responsive design
-- Semantic HTML5 structure
-- CSS custom properties for theming
-- Modular CSS organization
-- Example domain entities and use cases
-- Development server with live reload
-- Production build optimization
-
-## Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
+- **HTML5** - Semantic markup
+- **CSS3** - Modern styling with CSS custom properties
+- **JavaScript** - ES6+ modules for application logic
+- **Vite** - Build tool and dev server
+- **ESLint** - Code linting
+- **Prettier** - Code formatting
+- **Jest** - Testing framework
 
 ## Contributing
 
-1. Follow the clean architecture principles
+1. Follow the Clean Architecture principles
 2. Place code in the appropriate layer
-3. Ensure all tests pass
+3. Write tests for new features
 4. Follow the existing code style
+5. Update documentation as needed
 
 ## License
 
-ISC
+MIT
