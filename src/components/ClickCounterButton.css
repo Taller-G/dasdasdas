@@ -1,0 +1,30 @@
+.click-counter-button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.click-counter-button:hover {
+    background-color: #f0f0f0;
+}
+
+.click-counter-button:active {
+    transform: scale(0.95);
+}
+
+.confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    background: url('path_to_confetti_image.png'); /* Aquí se puede cambiar a una animación de confeti o imagen */
+    animation: confetti-fall 3s ease-in-out;
+}
+
+@keyframes confetti-fall {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
